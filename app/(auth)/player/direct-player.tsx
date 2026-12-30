@@ -143,6 +143,7 @@ import {
   withPlayerAudioTracks,
 } from "@/utils/jellyfin/subtitleUtils";
 import { logAndCaptureError, writeToLog } from "@/utils/log";
+import { mpvHwdecFor } from "@/utils/mpvHwdec";
 import { NativePlaybackReportQueue } from "@/utils/nativePlayer/playbackReportQueue";
 import { onAppForeground } from "@/utils/onAppForeground";
 import {
@@ -1379,6 +1380,10 @@ export default function DirectPlayerPage() {
       },
       // Pass VO driver setting (Android only)
       voDriver: settings.mpvVoDriver,
+      hwdec:
+        Platform.OS === "android" && !Platform.isTV
+          ? mpvHwdecFor(settings.mpvHwdecMode, mediaSource)
+          : undefined,
     };
 
     // Add external subtitles only for online playback
@@ -1442,6 +1447,7 @@ export default function DirectPlayerPage() {
     settings.mpvDemuxerMaxBytes,
     settings.mpvDemuxerMaxBackBytes,
     settings.mpvVoDriver,
+    settings.mpvHwdecMode,
   ]);
 
   // Commands a server sends back to back each make a step: covered by

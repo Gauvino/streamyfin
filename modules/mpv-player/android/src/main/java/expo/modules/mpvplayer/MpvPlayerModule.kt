@@ -34,6 +34,11 @@ class MpvPlayerModule : Module() {
             hasHardwareAv1Decoder()
         }
 
+        // What the hardware decoders declare, for the device profile, or null.
+        Function("videoDecoders") {
+            deviceVideoDecoders()
+        }
+
         // Enables the module to be used as a native view.
         View(MpvPlayerView::class) {
             // All video load options are passed via a single "source" prop
@@ -58,6 +63,7 @@ class MpvPlayerModule : Module() {
                     initialAudioId = (source["initialAudioId"] as? Number)?.toInt(),
                     loop = (source["loop"] as? Boolean) ?: false,
                     voDriver = source["voDriver"] as? String,
+                    hwdec = source["hwdec"] as? String,
                     cacheEnabled = cacheConfig?.get("enabled") as? String,
                     cacheSeconds = (cacheConfig?.get("cacheSeconds") as? Number)?.toInt(),
                     demuxerMaxBytes = (cacheConfig?.get("maxBytes") as? Number)?.toInt(),
